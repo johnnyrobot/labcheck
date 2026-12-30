@@ -38,3 +38,8 @@ it('keeps formatted class details even without attendance', () => {
   expect(result.signatures).toEqual({})
   expect(result.csv).toBe('')
 })
+
+it('prefixes formula-like student names with an apostrophe', () => {
+  const { csv } = buildExport([{ ...students[0], name: '=HYPERLINK("x")' }], null)
+  expect(csv.split('\r\n')[1]).toMatch(/^"'=HYPERLINK\(""x""\)",001,/)
+})

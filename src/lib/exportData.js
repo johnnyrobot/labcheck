@@ -12,14 +12,12 @@ export function buildExport(students, classDetails) {
       'Student ID': student.id,
       'Time In': student.timeIn,
       'Time Out': student.timeOut,
-    })));
+    })), { escapeFormulae: true });
 
     students.forEach(student => {
-      if (student.signatureIn) {
-        signatures[`${student.id}_signin.png`] = student.signatureIn.split(',')[1];
-      }
-      if (student.signatureOut) {
-        signatures[`${student.id}_signout.png`] = student.signatureOut.split(',')[1];
+      for (const direction of ['in', 'out']) {
+        const signature = direction === 'in' ? student.signatureIn : student.signatureOut;
+        if (signature) signatures[`${student.id}_sign${direction}.png`] = signature.split(',')[1];
       }
     });
   }

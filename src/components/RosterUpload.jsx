@@ -67,6 +67,7 @@ const RosterUpload = ({ open, handleClose, onRosterUploaded }) => {
     try {
       // Save roster to localforage
       await localforage.setItem('studentRoster', csvData);
+      navigator.storage?.persist?.().catch(() => {});
       
       setSuccess(`Successfully uploaded ${csvData.length} students to roster`);
       setIsPreview(false);
