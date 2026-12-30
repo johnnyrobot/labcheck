@@ -67,7 +67,12 @@ const RosterUpload = ({ open, handleClose, onRosterUploaded }) => {
     try {
       // Save roster to localforage
       await localforage.setItem('studentRoster', csvData);
-      navigator.storage?.persist?.().catch(() => {});
+      // A blocked storage API must not turn a completed save into an error.
+      try {
+        navigator.storage?.persist?.().catch(() => {});
+      } catch {
+        // Access to storage can also fail synchronously.
+      }
       
       setSuccess(`Successfully uploaded ${csvData.length} students to roster`);
       setIsPreview(false);
