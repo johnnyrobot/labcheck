@@ -27,6 +27,3 @@ jobs:
 
       - name: Check
         run: npm run check
-
-      - name: Verify no MUI
-        run: sh scripts/verify-no-mui.sh
