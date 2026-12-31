@@ -10,7 +10,6 @@ A beautiful, modern Progressive Web App (PWA) for student sign-in and attendance
 - **Beautiful shadcn/ui components** with consistent design system
 - **Stunning gradient backgrounds** and professional styling
 - **Responsive design** that works on all devices
-- **Dark/light theme support** (coming soon)
 
 ### 📱 Progressive Web App
 - **Installable** on mobile and desktop devices
@@ -34,8 +33,6 @@ A beautiful, modern Progressive Web App (PWA) for student sign-in and attendance
 ### 🐳 Production Ready
 - **Docker containerized** for easy deployment
 - **Nginx optimized** for PWA serving
-- **Health checks** and monitoring
-- **Security headers** and best practices
 
 ## 🚀 Quick Start
 
@@ -98,6 +95,10 @@ A beautiful, modern Progressive Web App (PWA) for student sign-in and attendance
    ```bash
    npm run preview
    ```
+
+#### Static hosting
+
+The generated `dist/` directory can be served by any static web host; no backend is required.
 
 ## 📖 Usage Guide
 
@@ -175,30 +176,11 @@ labcheck/
 ├── public/                 # Static assets
 ├── Dockerfile              # Docker configuration
 ├── docker-compose.yml      # Docker Compose setup
-├── nginx.conf              # Nginx configuration
+├── default.conf.template   # Nginx configuration template
 └── package.json            # Dependencies and scripts
 ```
 
-## 🎨 Design System
-
-LabCheck uses a carefully crafted design system built on shadcn/ui:
-
-- **Primary Colors**: Purple gradients (#8b5cf6 to #6366f1)
-- **Typography**: System fonts with proper hierarchy
-- **Spacing**: Consistent 8px grid system
-- **Components**: Accessible, keyboard navigable
-- **Animations**: Subtle transitions and hover effects
-
 ## 🔧 Configuration
-
-### Environment Variables
-
-Create a `.env.local` file for local development:
-
-```env
-VITE_APP_NAME=LabCheck
-VITE_APP_VERSION=1.0.0
-```
 
 ### PWA Configuration
 

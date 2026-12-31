@@ -21,7 +21,7 @@ server {
     }
 
     # PWA manifest
-    location /manifest.json {
+    location = /manifest.webmanifest {
         expires 1h;
         add_header Cache-Control "public";
     }
