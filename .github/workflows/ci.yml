@@ -25,18 +25,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint
-        run: npm run lint
+      - name: Check
+        run: npm run check
 
-      - name: Test
-        run: npm test
-
-      - name: Build
-        run: npm run build
-
-      - name: Verify theme, manifest, service worker, and no-MUI gates
-        run: |
-          sh scripts/verify-theme.sh
-          sh scripts/verify-manifest.sh
-          sh scripts/verify-sw.sh
-          sh scripts/verify-no-mui.sh
+      - name: Verify no MUI
+        run: sh scripts/verify-no-mui.sh

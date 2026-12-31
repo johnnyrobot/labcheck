@@ -1,0 +1,24 @@
+{
+  "studentRoster": [
+    { "name": "Test Student One", "id": "001" },
+    { "name": "Test Student Two", "id": "002" },
+    { "name": "Test Student Three", "id": "003" }
+  ],
+  "students": [
+    {
+      "name": "Test Student One",
+      "id": "001",
+      "timeIn": "1/2/2026, 9:00:00 AM",
+      "signatureIn": "data:image/png;base64,AAAA"
+    },
+    {
+      "name": "Test Student Two",
+      "id": "002",
+      "timeIn": "1/2/2026, 9:01:00 AM",
+      "signatureIn": "data:image/png;base64,BBBB",
+      "timeOut": "1/2/2026, 10:00:00 AM",
+      "signatureOut": "data:image/png;base64,CCCC"
+    }
+  ],
+  "classDetails": { "className": "Test Lab", "classWeek": "2", "classDay": "Friday" }
+}

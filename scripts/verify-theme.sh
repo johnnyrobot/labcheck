@@ -1,6 +1,5 @@
 #!/bin/sh
 set -e
-npm run build >/dev/null 2>&1
 CSS_FILES=$(find dist/assets -maxdepth 1 -name '*.css' -type f)
 [ -n "$CSS_FILES" ] || { echo "NO CSS BUNDLE FOUND"; exit 1; }
 echo "Checking CSS:"; echo "$CSS_FILES"

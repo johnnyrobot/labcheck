@@ -13,7 +13,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg}']
       },
-      includeAssets: ['favicon.ico', 'vite.svg'],
+      includeAssets: [],
       manifest: {
         name: 'LabCheck - Student Sign-In System',
         short_name: 'LabCheck',

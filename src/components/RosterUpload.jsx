@@ -1,3 +1,4 @@
+import { normalizeRoster } from '@/lib/roster';
 import React, { useState, useRef } from 'react';
 import {
   Dialog,
@@ -46,42 +47,13 @@ const RosterUpload = ({ open, handleClose, onRosterUploaded }) => {
           return;
         }
 
-        // Validate CSV structure
-        const requiredColumns = ['name', 'id'];
-        const headers = Object.keys(results.data[0] || {}).map(h => h.toLowerCase().trim());
-        
-        const hasRequiredColumns = requiredColumns.every(col => 
-          headers.some(header => header.includes(col) || header.includes('student'))
-        );
-
-        if (!hasRequiredColumns) {
-          setError('CSV must contain columns for student name and student ID. Expected columns like "name", "student name", "id", "student id"');
+        const { students, error } = normalizeRoster(results.data);
+        if (error) {
+          setError(error);
           return;
         }
 
-        // Process and normalize the data. Incomplete rows are skipped via the
-        // filter below rather than thrown, so the user-facing empty-result
-        // handling stays reachable inside this complete callback.
-        const processedData = results.data.map((row) => {
-          const normalizedRow = {};
-          Object.keys(row).forEach(key => {
-            const normalizedKey = key.toLowerCase().trim();
-            if (normalizedKey.includes('name')) {
-              normalizedRow.name = (row[key] ?? '').trim();
-            } else if (normalizedKey.includes('id')) {
-              normalizedRow.id = (row[key] ?? '').trim();
-            }
-          });
-
-          return normalizedRow;
-        }).filter(row => row.name && row.id);
-
-        if (processedData.length === 0) {
-          setError('No valid student records found in CSV');
-          return;
-        }
-
-        setCsvData(processedData);
+        setCsvData(students);
         setIsPreview(true);
         setError('');
       },
@@ -95,6 +67,12 @@ const RosterUpload = ({ open, handleClose, onRosterUploaded }) => {
     try {
       // Save roster to localforage
       await localforage.setItem('studentRoster', csvData);
+      // A blocked storage API must not turn a completed save into an error.
+      try {
+        navigator.storage?.persist?.().catch(() => {});
+      } catch {
+        // Access to storage can also fail synchronously.
+      }
       
       setSuccess(`Successfully uploaded ${csvData.length} students to roster`);
       setIsPreview(false);

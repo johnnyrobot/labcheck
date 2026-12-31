@@ -1,6 +1,5 @@
 #!/bin/sh
 set -e
-npm run build >/dev/null 2>&1
 M=dist/manifest.webmanifest
 # id must contain at least one non-empty character; purpose must include
 # "maskable" as a whole space-delimited token (so "unmaskable" is rejected).
